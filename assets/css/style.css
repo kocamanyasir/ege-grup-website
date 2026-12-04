@@ -626,9 +626,10 @@ nav.nav-container .nav-link.active-nav:hover {
 
   #slide-0 .hop-card.mobile-active-card {
     display: flex !important;
-    height: 450px !important;
-    height: clamp(410px, 68vh, 485px) !important;
-    height: clamp(410px, 68dvh, 485px) !important;
+    height: auto !important;
+    min-height: 450px !important;
+    min-height: clamp(410px, 68vh, 485px) !important;
+    min-height: clamp(410px, 68dvh, 485px) !important;
     animation: mobile-card-fade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     touch-action: pan-y;
     user-select: none;
@@ -649,7 +650,9 @@ nav.nav-container .nav-link.active-nav:hover {
   }
 
   #slide-0 .hop-card.mobile-active-card > div {
-    height: 100% !important;
+    height: auto !important;
+    min-height: 100%;
+    flex: 1 1 auto;
   }
 
   #slide-0 .card-img-box {
@@ -837,7 +840,7 @@ nav.nav-container .nav-link.active-nav:hover {
   }
 }
 
-/* Çok Dar iPhone Ekranları (<= 380px, ör. SE 1. nesil veya Display Zoom) */
+/* Çok Dar Telefon Ekranları (<= 380px, ör. 360px Android / SE / Display Zoom) */
 @media (max-width: 380px) {
   header .brand-link {
     height: 2.5rem !important;
@@ -850,10 +853,40 @@ nav.nav-container .nav-link.active-nav:hover {
     font-size: 8.75px !important;
     letter-spacing: 0.11em !important;
   }
+  #slide-0 > div > div {
+    padding-left: 1.75rem !important;
+    padding-right: 1.75rem !important;
+  }
+  #slide-0 .mobile-card-arrow {
+    width: 1.75rem !important;
+  }
   #slide-0 .hop-card.mobile-active-card {
-    height: 390px !important;
-    height: clamp(360px, 60vh, 430px) !important;
-    height: clamp(360px, 60dvh, 430px) !important;
+    height: auto !important;
+    min-height: 400px !important;
+    min-height: clamp(380px, 62vh, 460px) !important;
+    min-height: clamp(380px, 62dvh, 460px) !important;
+  }
+  #slide-0 .card-img-box {
+    height: 7.75rem !important;
+  }
+  #slide-0 .card-body-box {
+    padding: 0.85rem 1rem 1.05rem !important;
+    padding-top: 0.4rem !important;
+  }
+  #slide-0 .card-title {
+    font-size: 1.04rem !important;
+  }
+  #slide-0 .card-desc {
+    font-size: 0.79rem !important;
+    line-height: 1.42 !important;
+    margin-bottom: 0.65rem !important;
+  }
+  #slide-0 .card-features {
+    gap: 0.45rem !important;
+  }
+  #slide-0 .card-features li {
+    font-size: 0.78rem !important;
+    line-height: 1.3 !important;
   }
 }
 
