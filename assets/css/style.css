@@ -7,6 +7,7 @@ html {
   font-size: 16px;
   width: 100%;
   height: 100%;
+  height: -webkit-fill-available;
   margin: 0;
   padding: 0;
   overflow: hidden !important;
@@ -22,14 +23,44 @@ html {
   html { font-size: 22px; }
 }
 
-/* Masaüstünde tam viewport yüksekliği (Sayfa asla dikeyde ve yatayda taşmaz) */
+/* Masaüstünde ve Mobilde Gerçek Görünür Ekran Yüksekliği (iOS Safari 100dvh & fallback) */
 body {
   width: 100%;
   height: 100%;
+  height: 100vh;
+  height: -webkit-fill-available;
+  height: 100dvh;
   max-height: 100vh;
+  max-height: 100dvh;
   margin: 0;
   padding: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   overflow: hidden !important;
+}
+
+/* Eski iOS Safari (<14.1) için .inset-0 ve ana sahne flex yüksekliği güvencesi */
+.inset-0 {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+}
+
+.stage-box {
+  width: 100%;
+  flex: 1 1 0%;
+  min-height: 0;
+  height: auto !important;
 }
 
 /* Sinematik Arka Plan ve Gölgelendirme (Sıcak Koyu Taş / Espresso #141210) */
@@ -93,6 +124,10 @@ body {
 /* ======================================================== */
 .tab-panel {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -105,6 +140,7 @@ body {
   pointer-events: none;
   will-change: transform, opacity;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
               visibility 0.42s;
@@ -564,13 +600,36 @@ nav.nav-container .nav-link.active-nav:hover {
     max-height: none !important;
   }
 
+  #slide-0 {
+    justify-content: flex-start !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  #slide-0::-webkit-scrollbar {
+    display: none;
+  }
+
+  #slide-0 > div {
+    height: auto !important;
+    min-height: 100%;
+    flex-shrink: 0;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
   #slide-0 .hop-card {
     display: none !important;
   }
 
   #slide-0 .hop-card.mobile-active-card {
     display: flex !important;
-    height: clamp(430px, 66vh, 485px) !important;
+    height: 430px !important;
+    height: clamp(380px, 62vh, 475px) !important;
+    height: clamp(380px, 62dvh, 475px) !important;
     animation: mobile-card-fade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     touch-action: pan-y;
     user-select: none;
@@ -660,6 +719,12 @@ nav.nav-container .nav-link.active-nav:hover {
   #slide-2 > div {
     height: auto !important;
     align-items: flex-start !important;
+    min-width: 0;
+  }
+
+  #slide-1 .lg\:col-span-5,
+  #slide-1 .lg\:col-span-7 {
+    min-width: 0;
   }
 
   #slide-1 .about-title { font-size: 1.55rem !important; line-height: 1.18 !important; margin-bottom: 0.65rem !important; }
@@ -773,6 +838,26 @@ nav.nav-container .nav-link.active-nav:hover {
   }
 }
 
+/* Çok Dar iPhone Ekranları (<= 380px, ör. SE 1. nesil veya Display Zoom) */
+@media (max-width: 380px) {
+  header .brand-link {
+    height: 2.5rem !important;
+    gap: 0.45rem !important;
+  }
+  header .logo-text-title {
+    font-size: 1.3rem !important;
+  }
+  header .logo-text-sub {
+    font-size: 8.75px !important;
+    letter-spacing: 0.11em !important;
+  }
+  #slide-0 .hop-card.mobile-active-card {
+    height: 390px !important;
+    height: clamp(360px, 60vh, 430px) !important;
+    height: clamp(360px, 60dvh, 430px) !important;
+  }
+}
+
 /* Dikey & Küçük Tabletler (768px – 1023px): Yan Yana 2 Tam Kart & Equalize Hizalama */
 @media (min-width: 768px) and (max-width: 1023px) {
   #slide-0 .hop-card.mobile-active-card {
@@ -851,6 +936,12 @@ nav.nav-container .nav-link.active-nav:hover {
   #slide-2 > div {
     height: auto !important;
     align-items: flex-start !important;
+    min-width: 0;
+  }
+
+  #slide-1 .lg\:col-span-5,
+  #slide-1 .lg\:col-span-7 {
+    min-width: 0;
   }
   #slide-0 .hop-card.mobile-active-card,
   #slide-0 .hop-card.mobile-active-card > div {
