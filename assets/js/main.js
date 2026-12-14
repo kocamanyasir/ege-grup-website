@@ -72,10 +72,10 @@ function goToSection(index, event) {
   mobileBtns.forEach((btn, i) => {
     if (i === index) {
       btn.classList.add('text-[#FBBF24]');
-      btn.classList.remove('text-slate-300');
+      btn.classList.remove('text-stone-300');
     } else {
       btn.classList.remove('text-[#FBBF24]');
-      btn.classList.add('text-slate-300');
+      btn.classList.add('text-stone-300');
     }
   });
 
@@ -109,10 +109,10 @@ function checkHash() {
     mobileBtns.forEach((btn, i) => {
       if (i === target) {
         btn.classList.add('text-[#FBBF24]');
-        btn.classList.remove('text-slate-300');
+        btn.classList.remove('text-stone-300');
       } else {
         btn.classList.remove('text-[#FBBF24]');
-        btn.classList.add('text-slate-300');
+        btn.classList.add('text-stone-300');
       }
     });
   }
