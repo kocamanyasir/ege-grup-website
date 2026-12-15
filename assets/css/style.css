@@ -336,10 +336,12 @@ nav.nav-container .nav-link.active-nav:hover {
   transition: transform 0.25s ease, color 0.25s ease;
 }
 
-/* Kart Rozetlerinde Canlı Enerji Nefesi (Ambient Aura Glow) */
+/* Kart Rozetlerinde Canlı Enerji Nefesi (GPU-Composited Pulse) */
 .card-badge {
+  box-shadow: 0 8px 20px -2px rgba(245, 158, 11, 0.55);
   animation: badge-ambient-glow 4s ease-in-out infinite;
   transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s ease;
+  will-change: transform;
 }
 
 .hop-card-1 .card-badge { animation-delay: 0s; }
@@ -348,10 +350,10 @@ nav.nav-container .nav-link.active-nav:hover {
 
 @keyframes badge-ambient-glow {
   0%, 100% {
-    box-shadow: 0 6px 14px -3px rgba(217, 119, 6, 0.4);
+    transform: scale(1);
   }
   50% {
-    box-shadow: 0 8px 24px 3px rgba(245, 158, 11, 0.7), 0 0 12px rgba(251, 191, 36, 0.35);
+    transform: scale(1.06);
   }
 }
 
@@ -565,38 +567,23 @@ nav.nav-container .nav-link.active-nav:hover {
 /* ======================================================== */
 @keyframes mobile-arrow-blink {
   0%, 100% {
-    color: rgba(255, 255, 255, 0.72);
-    opacity: 0.72;
-    transform: translateY(-50%) scale(0.96);
+    opacity: 0.65;
+    transform: translateY(-50%) scale(0.95);
   }
   50% {
-    color: #ffffff;
     opacity: 1;
-    filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 10px rgba(255, 255, 255, 0.92));
-    transform: translateY(-50%) scale(1.18);
-  }
-}
-
-@keyframes mobile-arrow-stroke {
-  0%, 100% {
-    stroke-width: 2.25;
-  }
-  50% {
-    stroke-width: 3.75;
+    transform: translateY(-50%) scale(1.16);
   }
 }
 
 @keyframes about-arrow-blink {
   0%, 100% {
-    color: rgba(255, 255, 255, 0.72);
-    opacity: 0.72;
-    transform: scale(0.96);
+    opacity: 0.65;
+    transform: scale(0.95);
   }
   50% {
-    color: #ffffff;
     opacity: 1;
-    filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 10px rgba(255, 255, 255, 0.92));
-    transform: scale(1.18);
+    transform: scale(1.16);
   }
 }
 
@@ -613,20 +600,17 @@ nav.nav-container .nav-link.active-nav:hover {
 
 @media (max-width: 1023px) {
   .mobile-card-arrow {
+    color: #ffffff;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.65));
     animation: mobile-arrow-blink 1.5s ease-in-out infinite;
     will-change: opacity, transform;
   }
 
   .about-card-arrow {
+    color: #ffffff;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.65));
     animation: about-arrow-blink 1.5s ease-in-out infinite;
     will-change: opacity, transform;
-  }
-
-  .mobile-card-arrow svg,
-  .mobile-card-arrow i,
-  .about-card-arrow svg,
-  .about-card-arrow i {
-    animation: mobile-arrow-stroke 1.5s ease-in-out infinite;
   }
 
   .stage-box {

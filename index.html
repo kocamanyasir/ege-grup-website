@@ -79,8 +79,8 @@
   <!-- Yerel Derlenmiş Tailwind CSS (Anında Yükleme, Sıfır CDN Gecikmesi) -->
   <link rel="stylesheet" href="assets/css/tailwind.css">
 
-  <!-- Özel Stil Dosyası (Clean Architecture) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <!-- Özel Stil Dosyası (Küçültülmüş Üretim Çıktısı) -->
+  <link rel="stylesheet" href="assets/css/style.min.css?v=7">
 </head>
 
 <body
@@ -501,7 +501,7 @@
                 <!-- Orijinal Renkli Google Haritası (Egekoop Tempus, Mersinli) -->
                 <div class="w-full h-full relative overflow-hidden flex-1">
                   <iframe id="contact-map-iframe" title="Ege Grup İzmir Merkez Ofis Haritası"
-                    data-src="https://maps.google.com/maps?q=Egekoop+Tempus,+Mersinli,+%C4%B0zmir&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    src="https://maps.google.com/maps?q=Egekoop+Tempus,+Mersinli,+%C4%B0zmir&t=&z=16&ie=UTF8&iwloc=&output=embed"
                     class="w-full h-full border-0" allowfullscreen="" loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade">
                   </iframe>
@@ -690,7 +690,7 @@
   <!-- ======================================================== -->
   <!-- 4. YUKARIDAN AŞAĞIYA GEÇİŞ MOTORU & ETKİLEŞİM (Clean Code) -->
   <!-- ======================================================== -->
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.min.js?v=7" defer></script>
 </body>
 
 </html>
