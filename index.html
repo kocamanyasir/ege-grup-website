@@ -61,21 +61,26 @@
   <link rel="shortcut icon" type="image/png" href="assets/images/favicon-big.png?v=5">
   <link rel="apple-touch-icon" href="assets/images/favicon-big.png?v=5">
 
-  <!-- Google Fonts: Plus Jakarta Sans / Inter -->
+  <!-- Google Fonts: Plus Jakarta Sans / Inter (Render Engellemesiz Yükleme) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
+  <link rel="preload" as="style"
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet">
+  </noscript>
+
+  <!-- LCP Görseli Ön Yükleme -->
+  <link rel="preload" as="image" href="assets/images/1.webp" fetchpriority="high">
 
   <!-- Yerel Derlenmiş Tailwind CSS (Anında Yükleme, Sıfır CDN Gecikmesi) -->
   <link rel="stylesheet" href="assets/css/tailwind.css">
 
-  <!-- Yerel Lucide Icons (CDN Bağımsız Hızlı Yükleme) -->
-  <script src="assets/js/lucide.min.js"></script>
-
   <!-- Özel Stil Dosyası (Clean Architecture) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 
 <body
@@ -102,7 +107,8 @@
       <a href="#anasayfa" onclick="goToSection(0, event)"
         class="brand-link flex items-stretch gap-2.5 sm:gap-3 group focus:outline-none h-12 sm:h-[52px]">
         <div class="logo-box h-full w-auto flex items-center justify-center flex-shrink-0">
-          <img src="assets/images/logo-cropped.png?v=4" alt="Ege Grup Şirket Logosu"
+          <img src="assets/images/logo-cropped.webp?v=4" alt="Ege Grup Şirket Logosu" width="225" height="160"
+            decoding="async" fetchpriority="high"
             class="logo-img h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
         </div>
         <div class="logo-text-block flex flex-col justify-between py-0.5">
@@ -129,7 +135,7 @@
       <div class="hidden lg:flex items-center">
         <a href="tel:+905307419550"
           class="heartbeat-card flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] backdrop-blur-md border border-white/20 text-white transition-all shadow-md group">
-          <i data-lucide="phone-call" class="phone-icon w-3.5 h-3.5 text-[#FBBF24] flex-shrink-0"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="phone-icon w-3.5 h-3.5 text-[#FBBF24] flex-shrink-0"><path d="M13 2a9 9 0 0 1 9 9" /><path d="M13 6a5 5 0 0 1 5 5" /><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>
           <span class="text-xs sm:text-sm font-bold tracking-tight">
             <span class="text-stone-300">Bize ulaşın :</span>
             <span class="text-[#FBBF24] font-extrabold ml-1">0530 741 95 50</span>
@@ -172,7 +178,7 @@
             <!-- Sol Ok (Mobil & Dikey Tablette, Kartların Hemen Dışında Ortada) -->
             <button type="button" onclick="changeMobileCard(-1)" aria-label="Önceki Kart"
               class="mobile-card-arrow lg:hidden absolute left-0 top-1/2 -translate-y-1/2 z-30 w-8 h-12 flex items-center justify-center cursor-pointer focus:outline-none active:scale-90">
-              <i data-lucide="chevron-left" class="w-7 h-7 stroke-[2.75]"></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-7 h-7 stroke-[2.75]"><path d="m15 18-6-6 6-6" /></svg>
             </button>
 
             <!-- 3'lü Kart Izgarası (Telefonda 1 Sütun, Tablette 2 Sütun, Masaüstünde 3 Sütun) -->
@@ -184,13 +190,13 @@
                   class="card-shimmer-container bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col w-full h-full relative z-10 justify-between">
                   <div>
                     <div class="card-img-box h-44 sm:h-48 lg:h-50 w-full overflow-hidden relative flex-shrink-0">
-                      <img src="assets/images/1.jpg" alt="Kredi Yönetim Danışmanlığı"
-                        class="w-full h-full object-cover" />
+                      <img src="assets/images/1.webp" alt="Kredi Yönetim Danışmanlığı" width="612" height="408"
+                        fetchpriority="high" decoding="async" class="w-full h-full object-cover" />
                     </div>
                     <div class="px-5 sm:px-6 relative flex-shrink-0">
                       <div
                         class="card-badge w-11 h-11 -mt-5.5 bg-gradient-to-br from-[#F59E0B] to-[#D97706] rounded-xl flex items-center justify-center text-white shadow-lg relative z-10">
-                        <i data-lucide="hand-coins" class="w-5 h-5 stroke-[2.2]"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 stroke-[2.2]"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /><path d="m2 16 6 6" /><circle cx="16" cy="9" r="2.9" /><circle cx="6" cy="5" r="3" /></svg>
                       </div>
                     </div>
                   </div>
@@ -208,15 +214,15 @@
                     <ul
                       class="card-features space-y-3 sm:space-y-3.5 text-sm sm:text-base lg:text-[15px] text-slate-800 font-semibold">
                       <li class="flex items-center gap-3">
-                        <i data-lucide="arrow-right" class="w-4.5 h-4.5 text-black stroke-[2.5] flex-shrink-0"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-black stroke-[2.5] flex-shrink-0"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                         <span>Bulunduğunuz Şehirde Danışmanlık</span>
                       </li>
                       <li class="flex items-center gap-3">
-                        <i data-lucide="arrow-right" class="w-4.5 h-4.5 text-black stroke-[2.5] flex-shrink-0"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-black stroke-[2.5] flex-shrink-0"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                         <span class="font-black text-black tracking-tight">KESİNLİKLE ÖN ÖDEME ALMIYORUZ</span>
                       </li>
                       <li class="flex items-center gap-3">
-                        <i data-lucide="arrow-right" class="w-4.5 h-4.5 text-black stroke-[2.5] flex-shrink-0"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-black stroke-[2.5] flex-shrink-0"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                         <span>Güvenilir Danışmanlık</span>
                       </li>
                     </ul>
@@ -230,12 +236,13 @@
                   class="card-shimmer-container bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col w-full h-full relative z-10 justify-between">
                   <div>
                     <div class="card-img-box h-44 sm:h-48 lg:h-50 w-full overflow-hidden relative flex-shrink-0">
-                      <img src="assets/images/2.jpg" alt="İcralık Dosya Çözümü" class="w-full h-full object-cover" />
+                      <img src="assets/images/2.webp" alt="İcralık Dosya Çözümü" width="800" height="449" loading="lazy"
+                        decoding="async" class="w-full h-full object-cover" />
                     </div>
                     <div class="px-5 sm:px-6 relative flex-shrink-0">
                       <div
                         class="card-badge w-11 h-11 -mt-5.5 bg-gradient-to-br from-[#F59E0B] to-[#D97706] rounded-xl flex items-center justify-center text-white shadow-lg relative z-10">
-                        <i data-lucide="shield-check" class="w-5 h-5 stroke-[2.2]"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 stroke-[2.2]"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
                       </div>
                     </div>
                   </div>
@@ -253,15 +260,15 @@
                     <ul
                       class="card-features space-y-3 sm:space-y-3.5 text-sm sm:text-base lg:text-[15px] text-slate-800 font-semibold">
                       <li class="flex items-center gap-3">
-                        <i data-lucide="arrow-right" class="w-4.5 h-4.5 text-black stroke-[2.5] flex-shrink-0"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-black stroke-[2.5] flex-shrink-0"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                         <span>Maaş Haczi ve Bloke Kaldırma</span>
                       </li>
                       <li class="flex items-center gap-3">
-                        <i data-lucide="arrow-right" class="w-4.5 h-4.5 text-black stroke-[2.5] flex-shrink-0"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-black stroke-[2.5] flex-shrink-0"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                         <span>Yasal Zeminde Danışmanlık</span>
                       </li>
                       <li class="flex items-center gap-3">
-                        <i data-lucide="arrow-right" class="w-4.5 h-4.5 text-black stroke-[2.5] flex-shrink-0"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-black stroke-[2.5] flex-shrink-0"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                         <span>Maaş Kesintilerini Durdurma</span>
                       </li>
                     </ul>
@@ -275,13 +282,13 @@
                   class="card-shimmer-container bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col w-full h-full relative z-10 justify-between">
                   <div>
                     <div class="card-img-box h-44 sm:h-48 lg:h-50 w-full overflow-hidden relative flex-shrink-0">
-                      <img src="assets/images/3.jpg" alt="Yapılandırma ve Gecikme İncelemesi"
-                        class="w-full h-full object-cover" />
+                      <img src="assets/images/3.webp" alt="Yapılandırma ve Gecikme İncelemesi" width="740" height="493"
+                        loading="lazy" decoding="async" class="w-full h-full object-cover" />
                     </div>
                     <div class="px-5 sm:px-6 relative flex-shrink-0">
                       <div
                         class="card-badge w-11 h-11 -mt-5.5 bg-gradient-to-br from-[#F59E0B] to-[#D97706] rounded-xl flex items-center justify-center text-white shadow-lg relative z-10">
-                        <i data-lucide="scale" class="w-5 h-5 stroke-[2.2]"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 stroke-[2.2]"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></svg>
                       </div>
                     </div>
                   </div>
@@ -303,15 +310,15 @@
                     <ul
                       class="card-features space-y-3 sm:space-y-3.5 text-sm sm:text-base lg:text-[15px] text-slate-800 font-semibold">
                       <li class="flex items-center gap-3">
-                        <i data-lucide="arrow-right" class="w-4.5 h-4.5 text-black stroke-[2.5] flex-shrink-0"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-black stroke-[2.5] flex-shrink-0"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                         <span>Güncel Borç ve Gecikme Analizi</span>
                       </li>
                       <li class="flex items-center gap-3">
-                        <i data-lucide="arrow-right" class="w-4.5 h-4.5 text-black stroke-[2.5] flex-shrink-0"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-black stroke-[2.5] flex-shrink-0"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                         <span>Kart Borçlarını Taksitlendirme İncelemesi</span>
                       </li>
                       <li class="flex items-center gap-3">
-                        <i data-lucide="arrow-right" class="w-4.5 h-4.5 text-black stroke-[2.5] flex-shrink-0"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-black stroke-[2.5] flex-shrink-0"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                         <span>Varlık Şirketlerine Devir Dosyaları</span>
                       </li>
                     </ul>
@@ -324,7 +331,7 @@
             <!-- Sağ Ok (Mobil & Dikey Tablette, Kartın Hemen Dışında Ortada) -->
             <button type="button" onclick="changeMobileCard(1)" aria-label="Sonraki Kart"
               class="mobile-card-arrow lg:hidden absolute right-0 top-1/2 -translate-y-1/2 z-30 w-8 h-12 flex items-center justify-center cursor-pointer focus:outline-none active:scale-90">
-              <i data-lucide="chevron-right" class="w-7 h-7 stroke-[2.75]"></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-7 h-7 stroke-[2.75]"><path d="m9 18 6-6-6-6" /></svg>
             </button>
 
           </div>
@@ -356,7 +363,7 @@
               <button onclick="goToSection(2)"
                 class="about-cta inline-flex items-center gap-2.5 bg-[#D97706] hover:bg-[#B45309] text-white text-sm sm:text-base font-bold px-6 py-3 rounded-xl shadow-lg hover:shadow-[#D97706]/30 transition-all hover:scale-105 active:scale-95 cursor-pointer w-fit">
                 <span>İletişime Geçin</span>
-                <i data-lucide="arrow-right" class="w-4.5 h-4.5 stroke-[2.5]"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 stroke-[2.5]"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
               </button>
             </div>
 
@@ -367,7 +374,7 @@
                 <div class="feature-box flex flex-col items-start">
                   <div
                     class="feature-icon w-10 h-10 rounded-xl bg-[#FBBF24] text-slate-900 flex items-center justify-center mb-1.5 shadow-md">
-                    <i data-lucide="bar-chart-2" class="w-5 h-5 stroke-[2.5]"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 stroke-[2.5]"><path d="M5 21v-6" /><path d="M12 21V3" /><path d="M19 21V9" /></svg>
                   </div>
                   <h3
                     class="feature-title text-base sm:text-lg lg:text-[18px] font-extrabold text-white mb-1 tracking-tight drop-shadow-sm">
@@ -383,7 +390,7 @@
                 <div class="feature-box flex flex-col items-start">
                   <div
                     class="feature-icon w-10 h-10 rounded-xl bg-[#FBBF24] text-slate-900 flex items-center justify-center mb-1.5 shadow-md">
-                    <i data-lucide="wallet" class="w-5 h-5 stroke-[2.5]"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 stroke-[2.5]"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg>
                   </div>
                   <h3
                     class="feature-title text-base sm:text-lg lg:text-[18px] font-extrabold text-white mb-1 tracking-tight drop-shadow-sm">
@@ -400,7 +407,7 @@
                 <div class="feature-box flex flex-col items-start pt-3 border-t border-white/15">
                   <div
                     class="feature-icon w-10 h-10 rounded-xl bg-[#FBBF24] text-slate-900 flex items-center justify-center mb-1.5 shadow-md">
-                    <i data-lucide="layers" class="w-5 h-5 stroke-[2.5]"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 stroke-[2.5]"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>
                   </div>
                   <h3
                     class="feature-title text-base sm:text-lg lg:text-[18px] font-extrabold text-white mb-1 tracking-tight drop-shadow-sm">
@@ -416,7 +423,7 @@
                 <div class="feature-box flex flex-col items-start pt-3 border-t border-white/15">
                   <div
                     class="feature-icon w-10 h-10 rounded-xl bg-[#FBBF24] text-slate-900 flex items-center justify-center mb-1.5 shadow-md">
-                    <i data-lucide="trending-up" class="w-5 h-5 stroke-[2.5]"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 stroke-[2.5]"><path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" /></svg>
                   </div>
                   <h3
                     class="feature-title text-base sm:text-lg lg:text-[18px] font-extrabold text-white mb-1 tracking-tight drop-shadow-sm">
@@ -432,7 +439,7 @@
                 <div class="feature-box flex flex-col items-start pt-3 border-t border-white/15 md:col-span-2 w-full">
                   <div
                     class="feature-icon w-10 h-10 rounded-xl bg-[#FBBF24] text-slate-900 flex items-center justify-center mb-1.5 shadow-md">
-                    <i data-lucide="file-text" class="w-5 h-5 stroke-[2.5]"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 stroke-[2.5]"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>
                   </div>
                   <h3
                     class="feature-title text-base sm:text-lg lg:text-[18px] font-extrabold text-white mb-1 tracking-tight drop-shadow-sm">
@@ -454,7 +461,7 @@
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="scrollAboutFeature(-1)" aria-label="Önceki Özellik"
                     class="about-card-arrow w-7 h-8 flex items-center justify-center focus:outline-none active:scale-90 cursor-pointer">
-                    <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2.75]"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 stroke-[2.75]"><path d="m15 18-6-6 6-6" /></svg>
                   </button>
                   <div id="about-feature-dots" class="flex items-center gap-1.5">
                     <button type="button" onclick="goToAboutFeature(0)" aria-label="1. Özellik"
@@ -470,7 +477,7 @@
                   </div>
                   <button type="button" onclick="scrollAboutFeature(1)" aria-label="Sonraki Özellik"
                     class="about-card-arrow w-7 h-8 flex items-center justify-center focus:outline-none active:scale-90 cursor-pointer">
-                    <i data-lucide="chevron-right" class="w-5 h-5 stroke-[2.75]"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5 stroke-[2.75]"><path d="m9 18 6-6-6-6" /></svg>
                   </button>
                 </div>
               </div>
@@ -493,8 +500,8 @@
 
                 <!-- Orijinal Renkli Google Haritası (Egekoop Tempus, Mersinli) -->
                 <div class="w-full h-full relative overflow-hidden flex-1">
-                  <iframe
-                    src="https://maps.google.com/maps?q=Egekoop+Tempus,+Mersinli,+%C4%B0zmir&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  <iframe id="contact-map-iframe" title="Ege Grup İzmir Merkez Ofis Haritası"
+                    data-src="https://maps.google.com/maps?q=Egekoop+Tempus,+Mersinli,+%C4%B0zmir&t=&z=16&ie=UTF8&iwloc=&output=embed"
                     class="w-full h-full border-0" allowfullscreen="" loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade">
                   </iframe>
@@ -518,7 +525,7 @@
                   <div class="flex items-center gap-2.5 min-w-0">
                     <div
                       class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0">
-                      <i data-lucide="map-pin" class="w-4 h-4"></i>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
                     </div>
                     <div class="min-w-0 text-left">
                       <p class="text-[10px] text-stone-400 font-medium leading-tight">Merkez Ofis</p>
@@ -529,7 +536,7 @@
                     target="_blank" rel="noopener noreferrer"
                     class="bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-md transition-all hover:scale-105 active:scale-95 flex items-center gap-1.5 flex-shrink-0 cursor-pointer">
                     <span>Yol Tarifi</span>
-                    <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /></svg>
                   </a>
                 </div>
 
@@ -647,7 +654,7 @@
                     <!-- Alt Satır (Mobil & Dikey Tablette): Birleşik Kutu İçinde Telefon Numarası -->
                     <a href="tel:+905307419550"
                       class="lg:hidden mobile-phone-row w-full border-t border-white/15 px-6 py-3.5 flex items-center justify-center gap-2 text-white active:bg-white/5 transition-colors rounded-b-2xl">
-                      <i data-lucide="phone-call" class="phone-icon w-4 h-4 text-[#FBBF24] flex-shrink-0"></i>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="phone-icon w-4 h-4 text-[#FBBF24] flex-shrink-0"><path d="M13 2a9 9 0 0 1 9 9" /><path d="M13 6a5 5 0 0 1 5 5" /><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>
                       <span class="text-sm font-bold tracking-tight whitespace-nowrap">
                         <span class="text-stone-300">Bize ulaşın :</span>
                         <span class="text-[#FBBF24] font-extrabold ml-1">0530 741 95 50</span>
@@ -683,7 +690,7 @@
   <!-- ======================================================== -->
   <!-- 4. YUKARIDAN AŞAĞIYA GEÇİŞ MOTORU & ETKİLEŞİM (Clean Code) -->
   <!-- ======================================================== -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 
 </html>

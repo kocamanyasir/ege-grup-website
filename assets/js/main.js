@@ -4,9 +4,12 @@
  * ========================================================
  */
 
-// Lucide ikonlarını başlat
-if (window.lucide) {
-  lucide.createIcons();
+// İletişim haritasını yalnızca İletişim sekmesi açıldığında yükle
+function loadContactMap() {
+  const mapFrame = document.getElementById('contact-map-iframe');
+  if (mapFrame && !mapFrame.getAttribute('src') && mapFrame.dataset.src) {
+    mapFrame.setAttribute('src', mapFrame.dataset.src);
+  }
 }
 
 let currentSection = 0;
@@ -52,6 +55,9 @@ function goToSection(index, event) {
       incomingSlide.classList.add('active-tab');
       if (index === 1 && typeof syncAboutCarousel === 'function') {
         syncAboutCarousel();
+      }
+      if (index === 2) {
+        loadContactMap();
       }
     });
   }
@@ -102,6 +108,9 @@ function checkHash() {
       }
     });
     currentSection = target;
+    if (target === 2) {
+      loadContactMap();
+    }
     navLinks.forEach((link, i) => {
       if (i === target) link.classList.add('active-nav');
       else link.classList.remove('active-nav');
