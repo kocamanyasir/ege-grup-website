@@ -222,45 +222,13 @@ nav.nav-container .nav-link.active-nav:hover {
 }
 
 /* ======================================================== */
-/* SAĞ ÜST "BİZE ULAŞIN" KARTI: NABIZ (HEARTBEAT) ANİMASYONU */
-/* Belirli aralıklarla (4.5s) tam merkezden (4 yöne eşit)  */
-/* büyüyen çift vuruşlu (lub-dub) nabız & telefon efekti    */
+/* SAĞ ÜST "BİZE ULAŞIN" KARTI: TELEFON İKONU ÇALMA EFEKTİ  */
+/* Kutu sabit kalır; yalnızca telefon ikonu belirli         */
+/* aralıklarla (4.5s) dikkat çekici şekilde titrer          */
 /* ======================================================== */
 .heartbeat-card {
   position: relative;
-  animation: heart-pulse 4.5s ease-in-out infinite;
-  transform-origin: center center;
-  will-change: transform, box-shadow;
-}
-
-/* Kartın Çift Vuruşlu Nabız Animasyonu (Merkezden 4 Yöne Eşit) */
-@keyframes heart-pulse {
-  0%, 72% {
-    transform: scale(1);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
-  }
-  /* 1. Vuruş (Lub) */
-  75% {
-    transform: scale(1.045);
-    box-shadow: 0 10px 20px -4px rgba(0, 0, 0, 0.45);
-  }
-  78% {
-    transform: scale(1.01);
-    box-shadow: 0 5px 10px -2px rgba(0, 0, 0, 0.3);
-  }
-  /* 2. Güçlü Vuruş (Dub) */
-  84% {
-    transform: scale(1.075);
-    box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.55);
-  }
-  92% {
-    transform: scale(1);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
-  }
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 /* Telefon İkonunun Kalp Atışıyla Birlikte Titremesi */
